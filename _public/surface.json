@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "pages": [
+    {
+      "slug": "mitfahrboerse",
+      "component": "designed/Mitfahrboerse",
+      "title": "Mitfahrbörse zu den Auswärtsspielen",
+      "endpoints": [
+        {
+          "entity": "spielliste",
+          "op": "list",
+          "fields": [
+            "mannschaft",
+            "gegner",
+            "spielort",
+            "spieltermin"
+          ],
+          "scope": "r.v_spieltermin >= now()",
+          "scope_description": "Datum und Uhrzeit des Spiels ab jetzt"
+        },
+        {
+          "entity": "fahrtangebote",
+          "op": "list",
+          "fields": [
+            "fahrer_vorname",
+            "fahrer_nachname",
+            "email",
+            "spiel",
+            "abfahrtsort",
+            "freie_plaetze"
+          ]
+        },
+        {
+          "entity": "fahrtangebote",
+          "op": "create",
+          "fields": [
+            "fahrer_vorname",
+            "fahrer_nachname",
+            "telefon",
+            "telefon_ausblenden",
+            "email",
+            "spiel",
+            "abfahrtsort",
+            "freie_plaetze",
+            "mitgliedsnummer_pruefung"
+          ],
+          "typed": [
+            "fahrer_vorname",
+            "telefon",
+            "telefon_ausblenden",
+            "email",
+            "abfahrtsort",
+            "freie_plaetze",
+            "mitgliedsnummer_pruefung"
+          ]
+        }
+      ]
+    }
+  ]
+}
