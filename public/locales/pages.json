@@ -1,0 +1,24 @@
+{
+  "pages": {
+    "en": {
+      "Alle kommenden Spiele haben Fahrtangebote — zuletzt {0} am {1}.": "All upcoming games have ride offers — most recently {0} on {1}.",
+      "Alle kommenden Spiele haben mindestens eine Fahrt.": "All upcoming games have at least one ride.",
+      "Fahrt anbieten": "Offer ride",
+      "Freie Plätze": "Free seats",
+      "Fürs nächste Spiel {0} am {1} fehlt noch eine Mitfahrgelegenheit — auch bei {2} ist noch nichts angeboten.": "The next game {0} on {1} still has no ride share — {2} has no offers yet either.",
+      "In den letzten 7 Tagen kam kein neues Angebot dazu.": "No new offers were added in the last 7 days.",
+      "Keine Fahrt": "No ride",
+      "Mitglied anlegen": "Create member",
+      "Neue Fahrtangebote": "New ride offers",
+      "Noch keine Fahrt": "No rides yet",
+      "Noch keine kommenden Spiele — trage das nächste Spiel der Jugendmannschaften ein.": "No upcoming games yet — add the next youth team game.",
+      "Ohne Fahrtangebot": "Without ride offer",
+      "Spiel anlegen": "Create game",
+      "Spiele mit Fahrt": "Games with ride",
+      "Spiele ohne Fahrtangebot": "Games without ride offer",
+      "{0} Plätze ab {1}": "{0} seats from {1}",
+      "{0} am {1} hat Fahrten — ohne Angebot sind noch {2}.": "{0} on {1} has rides — {2} still without an offer."
+    }
+  },
+  "v": 1
+}

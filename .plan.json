@@ -1,0 +1,229 @@
+{
+  "version": 1,
+  "language": "de",
+  "understanding": {
+    "summary": "Der Elternverein bekommt eine öffentliche Mitfahrbörse für Auswärtsspiele der Jugendmannschaften, ganz ohne Login. Wer fährt, trägt Name, Telefonnummer, E-Mail, das Spiel aus der Spielliste, Abfahrtsort und freie Plätze ein und gibt seine Mitgliedsnummer an; nur wenn sie zu einem Mitglied passt, wird das Angebot gespeichert. Die Liste aller Angebote ist für alle sichtbar, mit Name, Telefon und E-Mail. Abgelaufene Spiele werden nicht mehr angezeigt. Ein Ankreuzfeld für eine nicht öffentliche Telefonnummer gibt es im Formular, eine Telefonnummer lässt sich in der öffentlichen Liste aber nicht je Angebot ausblenden.",
+    "outside_users": [
+      {
+        "who": "Mitglieder des Elternvereins",
+        "does": "bieten über die öffentliche Seite eine Mitfahrgelegenheit zu einem Spiel an und sehen die Liste der Angebote zu kommenden Spielen"
+      }
+    ],
+    "roles": [
+      "Vereinsvorstand (pflegt Mitglieder und Spielliste)",
+      "Mitglied (Elternteil, bietet Fahrten an oder meldet sich bei Fahrern)"
+    ],
+    "main_tasks": [
+      "Spiele der Jugendmannschaften in der Spielliste pflegen",
+      "Mitglieder mit Mitgliedsnummer verwalten",
+      "Fahrt anbieten mit Prüfung der Mitgliedsnummer",
+      "Angebote zu kommenden Spielen ansehen und Fahrer direkt kontaktieren"
+    ],
+    "platform_roles": [
+      {
+        "persona": "Vereinsvorstand (pflegt Mitglieder und Spielliste)",
+        "role": "administrator",
+        "apps": [
+          "mitglieder",
+          "spielliste",
+          "fahrtangebote"
+        ]
+      },
+      {
+        "persona": "Mitglied (Elternteil, bietet Fahrten an oder meldet sich bei Fahrern)",
+        "role": "minimal",
+        "apps": [
+          "spielliste"
+        ]
+      }
+    ],
+    "wish_kind": "plain",
+    "wish_signals": []
+  },
+  "flows": [],
+  "public_pages": [
+    {
+      "slug": "mitfahrboerse",
+      "purpose": "Mitglieder bieten eine Fahrt zu einem kommenden Spiel an: Name, Telefon, E-Mail, Spiel aus der Spielliste, Abfahrtsort, freie Plätze und Mitgliedsnummer. Das Angebot wird nur gespeichert, wenn die Mitgliedsnummer zu einem Mitglied passt. Die Seite zeigt nur Spiele mit kommendem Termin und die Liste aller Angebote mit Name, E-Mail, Spiel, Abfahrtsort und freien Plätzen.",
+      "designed": true,
+      "publish": true,
+      "lists": [
+        {
+          "entity": "spielliste",
+          "columns": [
+            "mannschaft",
+            "gegner",
+            "spielort",
+            "spieltermin"
+          ],
+          "filter": {
+            "mode": "all",
+            "conditions": [
+              {
+                "field": "spieltermin",
+                "op": "gte",
+                "value": {
+                  "rel": "now"
+                }
+              }
+            ]
+          },
+          "max_records": null
+        },
+        {
+          "entity": "fahrtangebote",
+          "columns": [
+            "fahrer_vorname",
+            "fahrer_nachname",
+            "email",
+            "spiel",
+            "abfahrtsort",
+            "freie_plaetze"
+          ],
+          "filter": null,
+          "max_records": null
+        }
+      ],
+      "creates": [
+        {
+          "entity": "fahrtangebote",
+          "fields": {
+            "fahrer_vorname": "user",
+            "fahrer_nachname": "user",
+            "telefon": "user",
+            "telefon_ausblenden": "user",
+            "email": "user",
+            "spiel": "picked",
+            "abfahrtsort": "user",
+            "freie_plaetze": "user",
+            "mitgliedsnummer_pruefung": "user"
+          },
+          "fixed": {},
+          "multiple": false,
+          "show_when": [],
+          "previews": [],
+          "derived": []
+        }
+      ],
+      "visitor_fields": [],
+      "page_sets": [],
+      "record_key": {},
+      "editable": {},
+      "edit_own": false,
+      "link_param": null,
+      "door_per_record": null,
+      "vote": null,
+      "entry": {
+        "entity": "fahrtangebote",
+        "fields": [
+          {
+            "key": "fahrer_vorname",
+            "required": true
+          },
+          {
+            "key": "fahrer_nachname",
+            "required": true
+          },
+          {
+            "key": "telefon",
+            "required": true
+          },
+          {
+            "key": "telefon_ausblenden",
+            "required": false
+          },
+          {
+            "key": "email",
+            "required": true
+          },
+          {
+            "key": "abfahrtsort",
+            "required": true
+          },
+          {
+            "key": "freie_plaetze",
+            "required": true
+          },
+          {
+            "key": "mitgliedsnummer_pruefung",
+            "required": true
+          }
+        ],
+        "linkRef": null,
+        "shownRef": "spiel",
+        "subject": {
+          "entity": "spielliste",
+          "parentRef": null,
+          "mode": "all",
+          "conditions": [],
+          "maxRecords": null,
+          "title": "gegner",
+          "body": [
+            "mannschaft",
+            "spielort"
+          ],
+          "scopedByDoor": false
+        },
+        "keyField": null,
+        "deviceFields": [],
+        "entries": {
+          "columns": [
+            "fahrer_vorname",
+            "fahrer_nachname",
+            "email",
+            "abfahrtsort",
+            "freie_plaetze"
+          ],
+          "by": "shown",
+          "ref": "spiel"
+        },
+        "reads": {
+          "spielliste": [],
+          "fahrtangebote": [
+            "spiel"
+          ]
+        },
+        "unheld": [],
+        "systemFields": [],
+        "multiRef": null,
+        "parent": null,
+        "children": null,
+        "previews": [],
+        "overview": null,
+        "choices": []
+      },
+      "brief": "# Public page `mitfahrboerse`\nMitglieder bieten eine Fahrt zu einem kommenden Spiel an: Name, Telefon, E-Mail, Spiel aus der Spielliste, Abfahrtsort, freie Plätze und Mitgliedsnummer. Das Angebot wird nur gespeichert, wenn die Mitgliedsnummer zu einem Mitglied passt. Die Seite zeigt nur Spiele mit kommendem Termin und die Liste aller Angebote mit Name, E-Mail, Spiel, Abfahrtsort und freien Plätzen.\n\n## Your hook — import it, never rebuild what it owns\n`import { useMitfahrboersePage } from '@/lib/journey/pages/Mitfahrboerse';` — loading through the page's door, the forms, the choices, the links between the records of one send, the key and the device code, computed values, the draft, the send and the sent state are GENERATED from this plan. Write ONLY the surface from the blocks (`PublicShell`, one card or `IntentWizardShell` + `WizardStep` + `StepNav`, `Bound`, `ChoiceGroup`, `ChoiceChecks`, `ListEntries`, `SummaryStep`, `SuccessStep`) and the words. Write NO surface fragment: the declaration comes from the plan.\n- `const page = useMitfahrboersePage();` — `page.state`: loading · unavailable · missing-link · open · sent\n- `fahrtangebote` — `page.forms.fahrtangebote`: `<Bound form={…} name=\"…\" />` for `fahrer_vorname`, `fahrer_nachname`, `telefon`, `telefon_ausblenden`, `email`, `abfahrtsort`, `freie_plaetze`, `mitgliedsnummer_pruefung`\n  - `spiel`: a choice of `spielliste` — `<ChoiceGroup {...page.pick('fahrtangebote', 'spiel')!} />`\n- shows `spielliste` (`page.lists.spielliste.records`, columns `mannschaft`, `gegner`, `spielort`, `spieltermin`) — read values with `fieldText(r, key)` from '@/lib/journey'\n- shows `fahrtangebote` (`page.lists.fahrtangebote.records`, columns `fahrer_vorname`, `fahrer_nachname`, `email`, `spiel`, `abfahrtsort`, `freie_plaetze`) — read values with `fieldText(r, key)` from '@/lib/journey'\n- send: `await page.send()` (false = a field is missing, its error stands at the field); after it `page.state === 'sent'`, `page.sent.sent` holds the answers as sent, `page.another()` starts again\n- Never call useStepForm, useJourneySubmit, useLiveList, useRecordSearch, createPublicPort, usePublicPage, never import '@/lib/publicClient', never fetch — check-public refuses them next to the hook.\n"
+    }
+  ],
+  "tools": [
+    {
+      "id": "mitgliedsnummer-pruefen",
+      "purpose": "Läuft nach dem Absenden eines Fahrtangebots auf der öffentlichen Seite. Sucht die eingegebene Mitgliedsnummer unter den Mitgliedern. Findet sich kein Mitglied mit dieser Nummer, wird das Angebot wieder gelöscht und damit nicht gespeichert."
+    }
+  ],
+  "covered_by_platform": [
+    {
+      "wish": "Mitglieder und Spielliste pflegen",
+      "feature": "record_form"
+    },
+    {
+      "wish": "Angebote durchsuchen und sortieren",
+      "feature": "search_filter"
+    }
+  ],
+  "ownership": {},
+  "dashboard": {
+    "focus": [
+      "Kommende Spiele mit der Anzahl der Fahrtangebote",
+      "Neue Fahrtangebote der letzten Tage",
+      "Kommende Spiele ohne Fahrtangebot"
+    ],
+    "hints": [
+      "Die Mitgliedsnummer wird beim Anbieten gegen die Mitglieder geprüft",
+      "Spiele mit vergangenem Termin erscheinen nicht in der öffentlichen Liste"
+    ],
+    "views": [],
+    "writes": [],
+    "wishes": []
+  }
+}

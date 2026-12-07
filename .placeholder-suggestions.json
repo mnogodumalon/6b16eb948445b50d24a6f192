@@ -1,0 +1,22 @@
+{
+  "MitgliederDialog.tsx": {
+    "mitgliedsnummer": "z. B. M-2026-001",
+    "vorname": "z. B. Anna",
+    "nachname": "z. B. Müller"
+  },
+  "SpiellisteDialog.tsx": {
+    "mannschaft": "z. B. U12 Junioren",
+    "gegner": "z. B. TSV Musterstadt",
+    "spielort": "z. B. Sportplatz Nord",
+    "spieltermin": "Wann wird gespielt?"
+  },
+  "FahrtangeboteDialog.tsx": {
+    "fahrer_vorname": "z. B. Anna",
+    "fahrer_nachname": "z. B. Müller",
+    "email": "z. B. anna@beispiel.de",
+    "spiel": "Zu welchem Spiel?",
+    "abfahrtsort": "z. B. Vereinsheim Nord",
+    "freie_plaetze": "z. B. 3",
+    "mitgliedsnummer_pruefung": "z. B. 12345"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "entities": {
+    "Mitglieder": {
+      "placeholders_set": 3,
+      "defaults_keys": [],
+      "computed_keys": [],
+      "reason": "Reine Stammdaten ohne numerische Felder, daher keine Formeln oder Standardwerte."
+    },
+    "Spielliste": {
+      "placeholders_set": 4,
+      "defaults_keys": [],
+      "computed_keys": [],
+      "reason": "Keine Formeln, da die Spielliste reine Stammdaten ohne numerische Felder oder Datumspaare enthält; das Spieldatum ist ein künftiger Termin und bekommt keinen Standardwert."
+    },
+    "Fahrtangebote": {
+      "placeholders_set": 7,
+      "defaults_keys": [
+        "freie_plaetze"
+      ],
+      "computed_keys": [],
+      "reason": "Keine Formeln, da es weder ein Datumspaar noch Preis- oder Mengenfelder zum Berechnen gibt."
+    }
+  }
+}
